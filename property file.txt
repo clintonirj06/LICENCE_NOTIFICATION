@@ -1,0 +1,38 @@
+PORT=5000
+DB_USER=postgres
+DB_PASSWORD=your_password
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=license_notify
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+SMTP_FROM=no-reply@licenseboard.com
+
+-------------------------------------------------------------------
+
+CREATE TABLE customer_license_records (
+  customer_id INTEGER PRIMARY KEY,
+  customer_name VARCHAR(200) NOT NULL,
+  license_number VARCHAR(100) NOT NULL,
+  license_expiry_date DATE NOT NULL,
+  email_address VARCHAR(200) NOT NULL,
+  status VARCHAR(50) DEFAULT 'active'
+);
+
+INSERT INTO customer_license_records (
+  customer_id,
+  customer_name,
+  license_number,
+  license_expiry_date,
+  email_address,
+  status
+) VALUES (
+  101,
+  'John Doe',
+  'LIC-2024-9001',
+  '2026-12-15',
+  'john.doe@example.com',
+  'active'
+);
