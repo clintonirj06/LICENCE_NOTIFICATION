@@ -9,7 +9,7 @@ type Customer = {
   email_address: string;
   status?: string;
 };
-
+ 
 const API_URL = 'http://localhost:5000';
 
 function formatDate(dateString: string) {
